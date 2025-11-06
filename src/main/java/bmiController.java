@@ -3,6 +3,9 @@ import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
+import java.text.DecimalFormat;
+import java.util.Locale;
+import java.util.Map;
 import java.util.regex.Pattern;
 
 public class bmiController {
@@ -18,8 +21,14 @@ public class bmiController {
     private TextField heightTextField;
     @FXML
     private Label errorLabel;
+    @FXML
+    private Label weightLabel;
+    @FXML
+    private Label heightLabel;
 
     private GUI gui;
+
+    private Map<String, String> localizedStrings;
 
     @FXML
     public void initialize() {
@@ -28,16 +37,24 @@ public class bmiController {
         langselComboBox.setOnAction(event -> {
             String selectedLang = langselComboBox.getSelectionModel().getSelectedItem();
             if (selectedLang.equals("English")) {
-                gui.setLanguage("en", "US");
+                setLanguage(new Locale("en" ,"US"));
             } else if (selectedLang.equals("French")) {
-                gui.setLanguage("fr", "FR");
+                setLanguage(new Locale("fr" ,"FR"));
             } else if (selectedLang.equals("Urdu")) {
-                gui.setLanguage("ur", "PK");
+                setLanguage(new Locale("ur" ,"PK"));
             } else if (selectedLang.equals("Vietnamese")) {
-                gui.setLanguage("vi", "VI");
+                setLanguage(new Locale("vi" ,"VI"));
             }
         });
     };
+
+    private void setLanguage(Locale locale) {
+        bmiResult.setText("");
+        localizedStrings = LocalizationService.getLocalizedStrings(locale);
+        weightLabel.setText(localizedStrings.getOrDefault("weight", "Weight"));
+        heightLabel.setText(localizedStrings.getOrDefault("height", "Height"));
+        calculateBmiButton.setText(localizedStrings.getOrDefault("calculate", "Calculate"));
+    }
 
     public void setGui(GUI gui) {
         this.gui = gui;
@@ -56,6 +73,19 @@ public class bmiController {
     }
 
     public void calculateBmi() {
+        try {
+            double weight = Double.parseDouble(weightTextField.getText());
+            double height = Double.parseDouble(heightTextField.getText()) / 100.0;
+            double bmi = weight / (height * height);
+            DecimalFormat df = new DecimalFormat("#0.00");
+            bmiResult.setText(localizedStrings.getOrDefault("result", "Your BMI is") + " " + df.format(bmi));
+// Save to database
+            String language = Locale.getDefault().getLanguage(); // or store current locale
+            BMIResultService.saveResult(weight, height, bmi, language);
+        } catch (NumberFormatException e) {
+            bmiResult.setText(localizedStrings.getOrDefault("invalid", "Invalid input"));
+        }
+        /*
         try {
             Integer.parseInt(weightTextField.getText());
         } catch (NumberFormatException e) {
@@ -78,6 +108,7 @@ public class bmiController {
             String formattedString = String.format("%.2f", bmi);
             bmiResult.setText(formattedString);
         }
+        */
     }
 
     private void displayErrorLabel() {

@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="600.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/23.0.1" fx:controller="bmiController">
+<GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="bmiController">
   <columnConstraints>
       <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
     <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -28,9 +28,9 @@
             <Label text="%bmicalctitle" />
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
                <children>
-                  <Label text="%heightlabeltxt" />
+                  <Label fx:id="heightLabel" text="%heightlabeltxt" />
                   <TextField fx:id="heightTextField" />
-                  <Label layoutX="216.0" layoutY="52.0" text="%weightlabeltxt" />
+                  <Label fx:id="weightLabel" layoutX="216.0" layoutY="52.0" text="%weightlabeltxt" />
                   <TextField fx:id="weightTextField" layoutX="255.0" layoutY="48.0" />
                </children>
                <opaqueInsets>
@@ -49,11 +49,11 @@
             </VBox>
          </children>
       </VBox>
-      <VBox alignment="CENTER" prefHeight="155.0" prefWidth="600.0" GridPane.columnSpan="3" GridPane.rowIndex="1" spacing="10">
+      <VBox alignment="CENTER" prefHeight="155.0" prefWidth="600.0" spacing="10" GridPane.columnSpan="3" GridPane.rowIndex="1">
          <children>
             <Label text="%languageselecttxt" />
-            <ComboBox fx:id="langselComboBox" value="%langname" prefWidth="150.0" VBox.vgrow="ALWAYS" />
-             <Label fx:id="errorLabel" text="%invalidinput" visible="false"/>
+            <ComboBox fx:id="langselComboBox" prefWidth="150.0" value="%langname" VBox.vgrow="ALWAYS" />
+             <Label fx:id="errorLabel" text="%invalidinput" visible="false" />
          </children>
       </VBox>
    </children>

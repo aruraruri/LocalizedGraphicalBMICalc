@@ -23,6 +23,8 @@ public class GUI extends Application {
     }
 
     public void setLanguage(String language, String country) {
+        // DEPR OLD FUNCTION to set lang, new in controller
+        /*
         System.out.println("Setting language to: " + language + ", " + country);
         Locale locale = new Locale(language, country);
         rb = ResourceBundle.getBundle("LanguageBundle", locale);
@@ -31,6 +33,7 @@ public class GUI extends Application {
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
+         */
     }
 
     public void reloadScene() {
